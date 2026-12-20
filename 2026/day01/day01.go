@@ -39,7 +39,7 @@ func parseInput(input string) (CrateIDs, error) {
 
 type CrateIDs []int
 
-func (c *CrateIDs) ThreeMostCommonIDs() int {
+func (c *CrateIDs) ThreeCommonIDs(part2 bool) int {
 	counts := make(map[int]int)
 
 	for _, id := range *c {
@@ -53,7 +53,11 @@ func (c *CrateIDs) ThreeMostCommonIDs() int {
 	}
 
 	sort.SliceStable(keys, func(i, j int) bool {
-		return counts[keys[i]] > counts[keys[j]]
+		if part2 {
+			return counts[keys[i]] < counts[keys[j]]
+		} else {
+			return counts[keys[i]] > counts[keys[j]]
+		}
 	})
 
 	if len(keys) < 3 {

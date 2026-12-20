@@ -6,5 +6,5 @@ func Part1(input string) (int, error) {
 		return 0, err
 	}
 
-	return cIDs.ThreeMostCommonIDs(), nil
+	return cIDs.ThreeCommonIDs(false), nil
 }
