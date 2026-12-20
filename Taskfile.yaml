@@ -1,5 +1,5 @@
-# https://taskfile.dev
-
+---
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
 version: 3
 
 output: prefixed
@@ -41,6 +41,8 @@ vars:
   TODAY_DIR: '{{.ROOT_DIR}}/{{.TODAY}}'
 
 tasks:
+  default: task --list-all
+
   ###
   ### Lint each Go module and track checksums separately
   ###
