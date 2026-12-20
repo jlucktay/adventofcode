@@ -1,9 +1,11 @@
 package fetch
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"regexp"
+	"time"
 
 	"github.com/browserutils/kooky"
 
@@ -15,23 +17,23 @@ const (
 	cookieName   = "session"
 )
 
-// FirefoxCookie reads the adventofcode.com session cookie from the default profile in the local install of Firefox.
+// FirefoxCookie reads the adventofcode.com session cookie from the local install of Firefox.
 func FirefoxCookie() (*http.Cookie, error) {
 	session := ""
 
-	for _, cookieStore := range kooky.FindAllCookieStores() {
-		if !cookieStore.IsDefaultProfile() {
-			continue
-		}
+	cookieSeq := kooky.TraverseCookies(
+		context.TODO(),
+		kooky.ExpiresAfter(time.Now()),
+		kooky.DomainHasSuffix(cookieDomain),
+		kooky.Name(cookieName),
+	).OnlyCookies()
 
-		cookies, err := cookieStore.ReadCookies(kooky.Valid, kooky.DomainHasSuffix(cookieDomain), kooky.Name(cookieName))
+	for cookie, err := range cookieSeq {
 		if err != nil {
 			return nil, fmt.Errorf("reading cookies: %w", err)
-		} else if len(cookies) != 1 {
-			return nil, fmt.Errorf("wrong number of '%s' cookies from '%s' domain", cookieName, cookieDomain)
 		}
 
-		session = cookies[0].Value
+		session = cookie.Value
 
 		break
 	}
