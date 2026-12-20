@@ -12,7 +12,9 @@ func TestMain(m *testing.M) {
 			slog.NewTextHandler(
 				os.Stderr,
 				&slog.HandlerOptions{Level: slog.LevelDebug},
-			)))
+			),
+		),
+	)
 
 	m.Run()
 }
