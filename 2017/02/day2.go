@@ -18,7 +18,7 @@ func ConvertInput(input string) [][]int {
 	for row, i := range strings.Split(input, "\n") {
 		result = append(result, make([]int, 0))
 
-		for _, j := range strings.Split(i, "\t") {
+		for j := range strings.SplitSeq(i, "\t") {
 			convInt, err := strconv.Atoi(strings.TrimSpace(string(j)))
 			if err != nil {
 				convInt = 0

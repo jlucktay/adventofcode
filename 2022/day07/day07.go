@@ -25,7 +25,7 @@ type directory struct {
 func (d *directory) prettyPrint(name string, indent int) string {
 	sb := strings.Builder{}
 
-	sb.WriteString(fmt.Sprintf("%*s- %s (dir)\n", indent, "", name))
+	fmt.Fprintf(&sb, "%*s- %s (dir)\n", indent, "", name)
 
 	// Make sorted list of directories/files and print those with an indent.
 	entryNames := make([]string, 0)

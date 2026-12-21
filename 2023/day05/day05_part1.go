@@ -24,10 +24,10 @@ func parseInput(inputLines []string) ([]int, []AtoB, error) {
 			continue
 		}
 
-		if strings.HasPrefix(inputLines[ilIndex], "seeds: ") {
-			inputLine := strings.TrimPrefix(inputLines[ilIndex], "seeds: ")
-			xInputLine := strings.Split(inputLine, " ")
-			for _, xil := range xInputLine {
+		if after, ok := strings.CutPrefix(inputLines[ilIndex], "seeds: "); ok {
+			inputLine := after
+			xInputLine := strings.SplitSeq(inputLine, " ")
+			for xil := range xInputLine {
 				parsedXil, err := strconv.Atoi(xil)
 				if err != nil {
 					return nil, nil, err

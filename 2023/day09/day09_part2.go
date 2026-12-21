@@ -28,7 +28,7 @@ func Part2(inputLines []string) (int, error) {
 
 	total := 0
 
-	for i := 0; i < len(puzzle); i++ {
+	for i := range puzzle {
 		next := puzzle[i].prevValue()
 
 		total += next

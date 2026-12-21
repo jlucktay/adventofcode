@@ -47,9 +47,9 @@ func parseInput(input string) (map[int]GameCubes, error) {
 
 		game := GameCubes{}
 
-		cubeSets := strings.Split(games[1], ";")
+		cubeSets := strings.SplitSeq(games[1], ";")
 
-		for _, cubeSet := range cubeSets {
+		for cubeSet := range cubeSets {
 			cubeSet = strings.TrimSpace(cubeSet)
 
 			slog.Debug("cube set",
@@ -59,9 +59,9 @@ func parseInput(input string) (map[int]GameCubes, error) {
 
 			game = append(game, gc)
 
-			cubeColours := strings.Split(cubeSet, ",")
+			cubeColours := strings.SplitSeq(cubeSet, ",")
 
-			for _, cubeColour := range cubeColours {
+			for cubeColour := range cubeColours {
 				cubeColour = strings.TrimSpace(cubeColour)
 
 				slog.Debug("cube colour",

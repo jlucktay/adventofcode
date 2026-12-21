@@ -12,10 +12,7 @@ func (p *Position) DistanceFrom(q Position) int {
 	xDelta := abs(p.x - q.x)
 	yDelta := abs(p.y - q.y)
 
-	biggest := xDelta
-	if yDelta > xDelta {
-		biggest = yDelta
-	}
+	biggest := max(yDelta, xDelta)
 
 	return biggest
 }

@@ -71,7 +71,6 @@ six
 	}
 
 	for desc, testInput := range testInputs {
-		desc, testInput := desc, testInput
 		t.Run(desc, func(t *testing.T) {
 			t.Parallel()
 

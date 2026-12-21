@@ -42,7 +42,7 @@ func (tbs TachyonBeamSplitter) String() string {
 				if timelineCount >= 10 {
 					sb.WriteRune('x')
 				} else {
-					sb.WriteString(fmt.Sprintf("%d", timelineCount))
+					fmt.Fprintf(&sb, "%d", timelineCount)
 				}
 			} else {
 				sb.WriteRune(tbs.grid[currentPos].Value)

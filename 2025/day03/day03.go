@@ -39,7 +39,7 @@ func (bb BatteryBank) overcomeStaticFriction() (int64, error) {
 	sb := strings.Builder{}
 
 	for _, b := range bb {
-		sb.WriteString(fmt.Sprintf("%d", b))
+		fmt.Fprintf(&sb, "%d", b)
 	}
 
 	sbs := sb.String()
