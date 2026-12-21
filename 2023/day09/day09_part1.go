@@ -15,7 +15,7 @@ func (h History) String() string {
 	sb := strings.Builder{}
 
 	for i, v := range h {
-		sb.WriteString(fmt.Sprintf("%d", v))
+		fmt.Fprintf(&sb, "%d", v)
 
 		if i < len(h)-1 {
 			sb.WriteRune(' ')
@@ -65,8 +65,8 @@ func parseLine(inputLine string) (History, error) {
 
 	result := make(History, 0)
 
-	xLine := strings.Split(inputLine, " ")
-	for _, num := range xLine {
+	xLine := strings.SplitSeq(inputLine, " ")
+	for num := range xLine {
 		parsed, err := strconv.Atoi(num)
 		if err != nil {
 			return nil, err
@@ -87,7 +87,7 @@ func (h History) nextValue() int {
 	deltas := h.reduceToZeroCount(false)
 
 	deltaSum := 0
-	for i := 0; i < len(deltas); i++ {
+	for i := range deltas {
 		deltaSum += deltas[i]
 	}
 
@@ -158,7 +158,7 @@ func (h History) allZeroes() bool {
 		return h[0] == 0
 	}
 
-	for i := 0; i < len(h); i++ {
+	for i := range h {
 		if h[i] != 0 {
 			return false
 		}
@@ -175,7 +175,7 @@ func Part1(inputLines []string) (int, error) {
 
 	total := 0
 
-	for i := 0; i < len(puzzle); i++ {
+	for i := range puzzle {
 		next := puzzle[i].nextValue()
 
 		total += next

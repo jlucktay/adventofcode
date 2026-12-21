@@ -19,11 +19,9 @@ func main() {
 
 	slog.SetDefault(
 		slog.New(
-			tint.NewHandler(
-				os.Stderr,
-				&tint.Options{
-					TimeFormat: time.RFC3339,
-				})))
+			tint.NewTextHandler(os.Stderr, &tint.Options{TimeFormat: time.RFC3339}),
+		),
+	)
 
 	part1, err := day02.CubeConundrum(string(input))
 	if err != nil {

@@ -26,10 +26,9 @@ type tmplData struct {
 func main() {
 	slog.SetDefault(
 		slog.New(
-			tint.NewHandler(
-				os.Stderr,
-				&tint.Options{TimeFormat: time.RFC3339},
-			)))
+			tint.NewTextHandler(os.Stderr, &tint.Options{TimeFormat: time.RFC3339}),
+		),
+	)
 
 	gitTopCmd := exec.Command("git", "rev-parse", "--show-toplevel")
 

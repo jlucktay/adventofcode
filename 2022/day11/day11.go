@@ -64,7 +64,7 @@ func ParseMonkey(input string) (*Monkey, error) {
 	siLine := scanner.Text()
 	siLine = strings.TrimPrefix(siLine, "  Starting items: ")
 
-	for _, item := range strings.Split(siLine, ", ") {
+	for item := range strings.SplitSeq(siLine, ", ") {
 		itemNumber, err := strconv.Atoi(item)
 		if err != nil {
 			return nil, fmt.Errorf("starting items '%#v': %w", siLine, err)

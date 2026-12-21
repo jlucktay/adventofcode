@@ -17,7 +17,7 @@ func main() {
 
 	var tally uint
 
-	for _, p := range strings.Split(string(input[:]), "\n") {
+	for p := range strings.SplitSeq(string(input[:]), "\n") {
 		if validatePassphrase(p) {
 			tally++
 		}

@@ -34,13 +34,13 @@ func (p Playground) String() string {
 	}
 
 	for _, distPair := range p.distances {
-		sb.WriteString(fmt.Sprintf("\t%s<->%s: %d\n", distPair.left, distPair.right, distPair.distance))
+		fmt.Fprintf(&sb, "\t%s<->%s: %d\n", distPair.left, distPair.right, distPair.distance)
 	}
 
 	sb.WriteString("Circuits:\n")
 
 	for circuitNumber, boxesInCircuit := range p.circuits {
-		sb.WriteString(fmt.Sprintf("[%d]: ", circuitNumber))
+		fmt.Fprintf(&sb, "[%d]: ", circuitNumber)
 
 		for cIdx := range len(boxesInCircuit) {
 			sb.WriteString(boxesInCircuit[cIdx].String())
@@ -101,11 +101,11 @@ func (jb *junctionBox) String() string {
 	sb := strings.Builder{}
 
 	sb.WriteRune('(')
-	sb.WriteString(fmt.Sprintf("%5d", jb.coords[jbX]))
+	fmt.Fprintf(&sb, "%5d", jb.coords[jbX])
 	sb.WriteRune(',')
-	sb.WriteString(fmt.Sprintf("%5d", jb.coords[jbY]))
+	fmt.Fprintf(&sb, "%5d", jb.coords[jbY])
 	sb.WriteRune(',')
-	sb.WriteString(fmt.Sprintf("%5d", jb.coords[jbZ]))
+	fmt.Fprintf(&sb, "%5d", jb.coords[jbZ])
 	sb.WriteRune(')')
 
 	return sb.String()

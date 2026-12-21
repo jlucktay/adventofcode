@@ -10,7 +10,7 @@ func main() {
 
 	target := 277678
 
-	for index := 0; index < target; index++ {
+	for range target {
 		spir.Add()
 	}
 

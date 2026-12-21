@@ -45,7 +45,7 @@ func TopCrate9001(input string) (string, error) {
 		return "", fmt.Errorf("scanning input: %w", err)
 	}
 
-	finalOrder := ""
+	var finalOrder strings.Builder
 
 	for i := range len(crateStacks) {
 		firstCrate := crateStacks[i].Front()
@@ -58,10 +58,10 @@ func TopCrate9001(input string) (string, error) {
 			return "", fmt.Errorf("type asserting on first from stack #%d", i)
 		}
 
-		finalOrder += string(fcv)
+		finalOrder.WriteString(string(fcv))
 	}
 
-	return finalOrder, nil
+	return finalOrder.String(), nil
 }
 
 func crateMover9001(stacks []*list.List, qty, from, to int) ([]*list.List, error) {

@@ -1,11 +1,11 @@
 module go.jlucktay.dev/adventofcode/2023
 
-go 1.25.4
+go 1.26.0
 
 require (
-	github.com/lmittmann/tint v1.1.2
+	github.com/lmittmann/tint v1.2.1
 	github.com/matryer/is v1.4.1
-	go.jlucktay.dev/adventofcode/crunchy v0.0.0-20251202162824-e0857b26fc8d
+	go.jlucktay.dev/adventofcode/crunchy v0.0.0-20261221152759-24fb14fb782f
 )
 
-require golang.org/x/exp v0.0.0-20251125195548-87e1e737ad39 // indirect
+require golang.org/x/exp v0.0.0-20261218190411-d2ce13eaf1d9 // indirect

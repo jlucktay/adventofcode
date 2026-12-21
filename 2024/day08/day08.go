@@ -64,13 +64,14 @@ func (ag AntennaGrid) String() string {
 			gptLocationReport += fmt.Sprintf(" %d,%d", coordinates[0], coordinates[1])
 		}
 
-		sb.WriteString(gptLocationReport + "\n")
+		sb.WriteString(gptLocationReport)
+		sb.WriteString("\n")
 	}
 
 	sb.WriteString("\nGridPointThings:")
 
 	for _, gptv := range GridPointThings.Values() {
-		sb.WriteString(fmt.Sprintf(" '%s'", string(gptv)))
+		fmt.Fprintf(&sb, " '%s'", string(gptv))
 	}
 
 	sb.WriteString("\n")
@@ -123,7 +124,8 @@ func parseInput(input string) (AntennaGrid, error) {
 			if len(gridPoints) != 1 {
 				panic(fmt.Sprintf(
 					"there is a grid point on a freshly-parsed grid at x: %d, y: %d with more/less than one thing on it: %#v",
-					x, y, gridPoints))
+					x, y, gridPoints,
+				))
 			}
 		}
 	}

@@ -25,7 +25,7 @@ func main() {
 			continue
 		}
 
-		needle := strings.Split(xLine[1], ":")[0]
+		needle, _, _ := strings.Cut(xLine[1], ":")
 		occurrences := strings.Count(xLine[2], needle)
 
 		totalCount++

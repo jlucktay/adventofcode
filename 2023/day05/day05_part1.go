@@ -24,10 +24,10 @@ func parseInput(inputLines []string) ([]int, []AtoB, error) {
 			continue
 		}
 
-		if strings.HasPrefix(inputLines[ilIndex], "seeds: ") {
-			inputLine := strings.TrimPrefix(inputLines[ilIndex], "seeds: ")
-			xInputLine := strings.Split(inputLine, " ")
-			for _, xil := range xInputLine {
+		if after, ok := strings.CutPrefix(inputLines[ilIndex], "seeds: "); ok {
+			inputLine := after
+			xInputLine := strings.SplitSeq(inputLine, " ")
+			for xil := range xInputLine {
 				parsedXil, err := strconv.Atoi(xil)
 				if err != nil {
 					return nil, nil, err
@@ -75,15 +75,18 @@ func parseInput(inputLines []string) ([]int, []AtoB, error) {
 
 			mapsFromInput[len(mapsFromInput)-1].destinationRangeStart = append(
 				mapsFromInput[len(mapsFromInput)-1].destinationRangeStart,
-				parsedMapNumbers[0])
+				parsedMapNumbers[0],
+			)
 
 			mapsFromInput[len(mapsFromInput)-1].sourceRangeStart = append(
 				mapsFromInput[len(mapsFromInput)-1].sourceRangeStart,
-				parsedMapNumbers[1])
+				parsedMapNumbers[1],
+			)
 
 			mapsFromInput[len(mapsFromInput)-1].rangeLength = append(
 				mapsFromInput[len(mapsFromInput)-1].rangeLength,
-				parsedMapNumbers[2])
+				parsedMapNumbers[2],
+			)
 		}
 	}
 

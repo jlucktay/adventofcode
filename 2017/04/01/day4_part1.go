@@ -3,6 +3,7 @@
 package main
 
 import (
+	"slices"
 	"strings"
 )
 
@@ -14,10 +15,8 @@ func validatePassphrase(passphrase string) bool {
 	split := strings.Split(passphrase, " ")
 
 	for a, b := range split {
-		for _, d := range split[a+1:] {
-			if b == d {
-				return false
-			}
+		if slices.Contains(split[a+1:], b) {
+			return false
 		}
 	}
 

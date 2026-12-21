@@ -1,3 +1,4 @@
+---
 # https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-go
 
 name: Go
@@ -22,33 +23,36 @@ on:
       - .golangci.yaml
       - Taskfile.yaml
       - '**/*.go'
-      - '**/go.{mod,sum}'
+      - '**/go.mod'
+      - '**/go.sum'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  test-cover:
-    name: Test coverage
+  test:
+    name: Unit tests
 
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version: '^1'
           check-latest: true
 
-      - uses: arduino/setup-task@v2
+      - uses: arduino/setup-task@b91d5d2c96a56797b48ac1e0e89220bf64044611 # v2.0.0
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: luisnquin/setup-gofumpt@v2
+      - uses: luisnquin/setup-gofumpt@3d085f9211fb01fa8b2423628dd4a68836ba4d9d # v2.0.0
 
-      - uses: golangci/golangci-lint-action@v9
+      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           args: >-
             --build-tags=skip_embed
@@ -56,11 +60,3 @@ jobs:
 
       - name: Run task for all unit tests
         run: task go:test
-
-        # This step name is linked in the '.octocov.yml' configuration file.
-      - if: github.event_name == 'pull_request'
-        name: Run task to gather Go test coverage
-        run: task go:test:cover
-
-      - if: github.event_name == 'pull_request'
-        uses: k1LoW/octocov-action@v1

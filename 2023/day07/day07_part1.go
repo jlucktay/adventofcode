@@ -174,7 +174,7 @@ func (h Hand) applyJokerRule() Hand {
 func (h Hand) strongestNonJoker() Card {
 	strongest := Empty
 
-	for i := 0; i < len(h.cards); i++ {
+	for i := range len(h.cards) {
 		if h.cards[i] != 'J' && h.cards[i].StrongerThan(strongest, true) {
 			strongest = h.cards[i]
 		}
@@ -191,7 +191,7 @@ func (h Hand) replaceJokers(c Card) Hand {
 
 	sb := strings.Builder{}
 
-	for j := 0; j < len(h.cards); j++ {
+	for j := range len(h.cards) {
 		if h.cards[j] == 'J' {
 			sb.WriteRune(rune(c))
 		} else {
@@ -212,7 +212,7 @@ func (h Hand) replaceJokers(c Card) Hand {
 func (h Hand) xOfAKind(x int, not Card) (bool, Card) {
 	m := map[Card]int{}
 
-	for i := 0; i < len(h.cards); i++ {
+	for i := range len(h.cards) {
 		m[h.cards[i]]++
 	}
 
@@ -240,7 +240,7 @@ func (h Hand) twoPair() (bool, Card, Card, Card) {
 
 	remaining := Empty
 
-	for i := 0; i < len(h.cards); i++ {
+	for i := range len(h.cards) {
 		if h.cards[i] != firstCard && h.cards[i] != secondCard {
 			remaining = h.cards[i]
 			break
@@ -260,7 +260,7 @@ func (h Hand) onePair() (bool, Card, Card, Card, Card) {
 
 	m := map[int][]Card{}
 
-	for i := 0; i < len(h.cards); i++ {
+	for i := range len(h.cards) {
 		card := h.cards[i]
 		key := h.count(card)
 
@@ -283,7 +283,7 @@ func (h Hand) onePair() (bool, Card, Card, Card, Card) {
 func (h Hand) highCard(jokerRule bool) Card {
 	highest := Empty
 
-	for i := 0; i < len(h.cards); i++ {
+	for i := range len(h.cards) {
 		for j := i + 1; j < len(h.cards); j++ {
 			if h.cards[i] == h.cards[j] {
 				return Err
@@ -304,7 +304,7 @@ secondOrderingRule implements this section:
 	If two hands have the same type, a second ordering rule takes effect. Start by comparing the first card in each hand. If these cards are different, the hand with the stronger first card is considered stronger. If the first card in each hand have the same label, however, then move on to considering the second card in each hand. If they differ, the hand with the higher second card wins; otherwise, continue with the third card in each hand, then the fourth, then the fifth.
 */
 func (h Hand) secondOrderingRule(i Hand, jokerRule bool) bool {
-	for j := 0; j < len(h.cards); j++ {
+	for j := range len(h.cards) {
 		if h.cards[j] == i.cards[j] {
 			continue
 		}
@@ -358,7 +358,7 @@ func parseHand(input string) (Hand, error) {
 		return Hand{}, fmt.Errorf("input '%s' should have 5 cards exactly", input)
 	}
 
-	for i := 0; i < 5; i++ {
+	for i := range 5 {
 		h.cards[i] = []Card(input)[i]
 	}
 

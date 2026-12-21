@@ -49,8 +49,6 @@ func TestPart2(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-		desc, testCase := desc, testCase
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 

@@ -22,7 +22,7 @@ func GetInput() string {
 func ProcessInput(input string) []int {
 	result := make([]int, 0)
 
-	for _, i := range strings.Split(string(input), "\n") {
+	for i := range strings.SplitSeq(string(input), "\n") {
 		convInt, convErr := strconv.Atoi(strings.TrimSpace(string(i)))
 
 		if convErr == nil {
