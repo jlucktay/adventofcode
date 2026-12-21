@@ -239,22 +239,29 @@ tasks:
         - GO_MODULES
 
   ###
-  ### Templates for a new day
+  ### Daily templates and inputs
   ###
-  go:template:
+  go:daily:tmpl:
     desc: Make a copy of some code templates for a single day.
-    summary: >-
-      Set 'AOC_DAY=n' and/or 'AOC_YEAR=n' (where n is a valid integer) to
-      override default behaviour of templating for today's date.
+    summary: Set 'AOC_DAY=n' and/or 'AOC_YEAR=n' (where n is a valid integer) to override default behaviour of templating for today's date.
     requires:
       vars:
-        - DAY
-        - YEAR
+        - TODAY_DIR
     cmds:
-      - go run ./template/helper/main.go
+      - go run ./template/helpers/tmpl/main.go
       - git unstage
       - git add "{{.TODAY_DIR}}"
-      - code {{.TODAY_DIR}}/{cmd/input.txt,**/day*.go}
+      - code {{.TODAY_DIR}}/**/day*.go
+
+  go:daily:input:
+    desc: Download a puzzle's input for a single day.
+    summary: Set 'AOC_DAY=n' and/or 'AOC_YEAR=n' (where n is a valid integer) to override default behaviour of downloading 'input.txt' for today's date.
+    requires:
+      vars:
+        - TODAY_DIR
+    status:
+      - test -f "{{.TODAY_DIR}}/cmd/input.txt"
+    cmd: go run ./template/helpers/input/main.go
 
   ###
   ### Per-module maintenance
