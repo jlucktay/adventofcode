@@ -1,4 +1,4 @@
-package aoc201801
+package day01
 
 import (
 	"reflect"

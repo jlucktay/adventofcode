@@ -8,9 +8,9 @@ package main
 import (
 	"fmt"
 
-	d1 "go.jlucktay.dev/adventofcode/2018/01"
+	"go.jlucktay.dev/adventofcode/2018/day01"
 )
 
 func main() {
-	fmt.Println(resultingFrequency(d1.ProcessInput(d1.GetInput())))
+	fmt.Println(resultingFrequency(day01.ProcessInput(day01.GetInput())))
 }

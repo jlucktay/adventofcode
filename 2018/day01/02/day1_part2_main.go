@@ -8,9 +8,9 @@ package main
 import (
 	"fmt"
 
-	d1 "go.jlucktay.dev/adventofcode/2018/01"
+	"go.jlucktay.dev/adventofcode/2018/day01"
 )
 
 func main() {
-	fmt.Println(calibrateDevice(d1.ProcessInput(d1.GetInput())))
+	fmt.Println(calibrateDevice(day01.ProcessInput(day01.GetInput())))
 }

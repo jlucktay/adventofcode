@@ -3,7 +3,7 @@
 package main
 
 import (
-	d2 "go.jlucktay.dev/adventofcode/2017/02"
+	"go.jlucktay.dev/adventofcode/2017/day02"
 )
 
 /*
@@ -12,7 +12,7 @@ The spreadsheet consists of rows of apparently-random numbers. To make sure the 
 func corruptionChecksum(input string) int {
 	var totalChecksum int
 
-	for _, row := range d2.ConvertInput(input) {
+	for _, row := range day02.ConvertInput(input) {
 		totalChecksum += checksumSingleRow(row)
 	}
 
