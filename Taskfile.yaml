@@ -74,9 +74,14 @@ tasks:
           PREFIX: lint-gofumpt
 
   go:lint:golangci:
+    desc: golangci-lint is a Go linters aggregator.
     preconditions:
       - sh: command -v golangci-lint
         msg: 'Required CLI command `golangci-lint` missing. Please install it: https://golangci-lint.run'
+    dir: '{{.ROOT_DIR}}'
+    requires:
+      vars:
+        - GO_MODULES
     cmds:
       - for:
           var: GO_MODULES
@@ -85,13 +90,13 @@ tasks:
           COMMAND: golangci-lint run --build-tags=skip_embed --color=always ./...
           MODULE: '{{.ITEM}}'
           PREFIX: lint-golangci
-    desc: golangci-lint is a Go linters aggregator.
+
+  go:lint:vet:
+    desc: Vet examines Go source code and reports suspicious constructs.
     dir: '{{.ROOT_DIR}}'
     requires:
       vars:
         - GO_MODULES
-
-  go:lint:vet:
     cmds:
       - for:
           var: GO_MODULES
@@ -99,14 +104,6 @@ tasks:
         vars:
           COMMAND: go vet --tags=skip_embed ./...
           MODULE: '{{.ITEM}}'
-    desc: Vet examines Go source code and reports suspicious constructs.
-    dir: '{{.ROOT_DIR}}'
-    preconditions:
-      - sh: command -v go
-        msg: Go toolchain not found -> https://go.dev/doc/install
-    requires:
-      vars:
-        - GO_MODULES
 
   ###
   ### Test each Go module and track checksums separately
@@ -118,9 +115,6 @@ tasks:
         - GO_MODULES
     deps:
       - go:lint
-    preconditions:
-      - sh: command -v go
-        msg: Go toolchain not found -> https://go.dev/doc/install
     cmds:
       - for:
           var: GO_MODULES
@@ -143,7 +137,6 @@ tasks:
       vars:
         - TODAY
         - TODAY_DIR
-    label: '{{.TODAY}}: test'
     deps:
       - task: go:lint:gofumpt
         vars:
@@ -157,6 +150,7 @@ tasks:
     preconditions:
       - sh: command -v go
         msg: Go toolchain not found -> https://go.dev/doc/install
+    label: '{{.TODAY}}: test'
     dir: '{{.TODAY_DIR}}'
     method: checksum
     sources:
@@ -189,6 +183,9 @@ tasks:
   go:cmd:
     desc: Run '{{.COMMAND}}' on a single Go module.
     internal: true
+    preconditions:
+      - sh: command -v go
+        msg: Go toolchain not found -> https://go.dev/doc/install
     requires:
       vars:
         - COMMAND
@@ -222,6 +219,11 @@ tasks:
     desc: Clean up any Go test/build output.
 
   go:clean:go:
+    desc: Clean removes object files from package source directories.
+    dir: '{{.ROOT_DIR}}'
+    requires:
+      vars:
+        - GO_MODULES
     cmds:
       - for:
           var: GO_MODULES
@@ -229,14 +231,6 @@ tasks:
         vars:
           COMMAND: go clean
           MODULE: '{{.ITEM}}'
-    desc: Clean removes object files from package source directories.
-    dir: '{{.ROOT_DIR}}'
-    preconditions:
-      - sh: command -v go
-        msg: Go toolchain not found -> https://go.dev/doc/install
-    requires:
-      vars:
-        - GO_MODULES
 
   ###
   ### Daily templates and inputs
@@ -268,6 +262,9 @@ tasks:
   ###
   go:mod:update-all:
     desc: Update dependencies within each Go module.
+    requires:
+      vars:
+        - GO_MODULES
     cmds:
       - for:
           var: GO_MODULES
