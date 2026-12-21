@@ -48,11 +48,13 @@ func (r Robots) String() string {
 	sb.WriteString("Bot positions:\n")
 
 	for index, bot := range r.bots {
-		sb.WriteString(fmt.Sprintf("\t#%04d @ %d,%d with velocity %d,%d\n",
-			index, bot.position.X, bot.position.Y, bot.velocity.X, bot.velocity.Y))
+		fmt.Fprintf(&sb, "\t#%04d @ %d,%d with velocity %d,%d\n",
+			index, bot.position.X, bot.position.Y, bot.velocity.X, bot.velocity.Y)
 	}
 
-	sb.WriteString("Bounds: " + r.bounds.String() + "\n")
+	sb.WriteString("Bounds: ")
+	sb.WriteString(r.bounds.String())
+	sb.WriteString("\n")
 
 	for y := range r.bounds.Max.Y {
 		for x := range r.bounds.Max.X {

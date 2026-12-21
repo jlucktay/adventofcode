@@ -102,7 +102,7 @@ func (wh Warehouse) String() string {
 	sb := strings.Builder{}
 
 	sb.WriteString("Warehouse:\n")
-	sb.WriteString(fmt.Sprintf("\tFloor bounds: %s\n", wh.floorBounds))
+	fmt.Fprintf(&sb, "\tFloor bounds: %s\n", wh.floorBounds)
 	sb.WriteString("\tMove instructions: ")
 
 	for _, moveInst := range wh.moveInstructions {

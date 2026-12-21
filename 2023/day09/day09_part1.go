@@ -15,7 +15,7 @@ func (h History) String() string {
 	sb := strings.Builder{}
 
 	for i, v := range h {
-		sb.WriteString(fmt.Sprintf("%d", v))
+		fmt.Fprintf(&sb, "%d", v)
 
 		if i < len(h)-1 {
 			sb.WriteRune(' ')
