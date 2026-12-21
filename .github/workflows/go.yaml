@@ -1,3 +1,4 @@
+---
 # https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-go
 
 name: Go
@@ -30,19 +31,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test-cover:
-    name: Test coverage
+  test:
+    name: Unit tests
 
     runs-on: ubuntu-latest
-
-    permissions:
-      # All for 'k1LoW/octocov-action':
-      ## To comment on PRs
-      pull-requests: write
-      ## To retrieve test step time in GitHub Action
-      contents: read
-      ## To retrieve previous report/To delete current report for default branch, which is saved as GitHub Action Artifacts
-      actions: write
 
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -68,11 +60,3 @@ jobs:
 
       - name: Run task for all unit tests
         run: task go:test
-
-        # This step name is linked in the '.octocov.yml' configuration file.
-      - if: github.event_name == 'pull_request'
-        name: Run task to gather Go test coverage
-        run: task go:test:cover
-
-      - if: github.event_name == 'pull_request'
-        uses: k1LoW/octocov-action@a167dc0dee441b7ffc45e1b862ab55ec0d87f278 # v1.5.2
