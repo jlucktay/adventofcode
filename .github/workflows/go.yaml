@@ -35,21 +35,32 @@ jobs:
 
     runs-on: ubuntu-latest
 
-    steps:
-      - uses: actions/checkout@v6
+    permissions:
+      # All for 'k1LoW/octocov-action':
+      ## To comment on PRs
+      pull-requests: write
+      ## To retrieve test step time in GitHub Action
+      contents: read
+      ## To retrieve previous report/To delete current report for default branch, which is saved as GitHub Action Artifacts
+      actions: write
 
-      - uses: actions/setup-go@v6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version: '^1'
           check-latest: true
 
-      - uses: arduino/setup-task@v2
+      - uses: arduino/setup-task@b91d5d2c96a56797b48ac1e0e89220bf64044611 # v2.0.0
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: luisnquin/setup-gofumpt@v2
+      - uses: luisnquin/setup-gofumpt@3d085f9211fb01fa8b2423628dd4a68836ba4d9d # v2.0.0
 
-      - uses: golangci/golangci-lint-action@v9
+      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           args: >-
             --build-tags=skip_embed
@@ -64,4 +75,4 @@ jobs:
         run: task go:test:cover
 
       - if: github.event_name == 'pull_request'
-        uses: k1LoW/octocov-action@v1
+        uses: k1LoW/octocov-action@a167dc0dee441b7ffc45e1b862ab55ec0d87f278 # v1.5.2
