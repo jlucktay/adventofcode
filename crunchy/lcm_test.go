@@ -38,7 +38,6 @@ func TestLCM(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 

@@ -16,7 +16,9 @@ func main() {
 			tint.NewHandler(
 				os.Stderr,
 				&tint.Options{TimeFormat: time.RFC3339},
-			)))
+			),
+		),
+	)
 
 	input, err := os.ReadFile("input.txt")
 	if err != nil {

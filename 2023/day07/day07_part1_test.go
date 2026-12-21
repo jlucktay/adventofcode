@@ -47,7 +47,6 @@ func TestPart1(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 
@@ -84,7 +83,6 @@ func TestOfAKind(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 
@@ -117,7 +115,6 @@ func TestFullHouse(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 
@@ -171,7 +168,6 @@ func TestTwoPair(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 
@@ -235,7 +231,6 @@ func TestOnePair(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 
@@ -346,7 +341,6 @@ func TestHighCard(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 
@@ -386,7 +380,6 @@ func TestSecondOrderingRule(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 
@@ -432,7 +425,6 @@ func TestHandStrongerType(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 
@@ -466,7 +458,6 @@ func TestParseHand(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 

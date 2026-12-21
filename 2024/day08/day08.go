@@ -123,7 +123,8 @@ func parseInput(input string) (AntennaGrid, error) {
 			if len(gridPoints) != 1 {
 				panic(fmt.Sprintf(
 					"there is a grid point on a freshly-parsed grid at x: %d, y: %d with more/less than one thing on it: %#v",
-					x, y, gridPoints))
+					x, y, gridPoints,
+				))
 			}
 		}
 	}

@@ -37,7 +37,6 @@ func TestPart2(t *testing.T) {
 	}
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 
@@ -79,7 +78,6 @@ func TestReduceToZeroCountBackwards(t *testing.T) {
 	*/
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 
@@ -135,7 +133,6 @@ func TestPrevValue(t *testing.T) {
 	*/
 
 	for desc, testCase := range testCases {
-
 		t.Run(desc, func(t *testing.T) {
 			is := is.New(t)
 

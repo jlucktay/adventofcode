@@ -16,7 +16,9 @@ func main() {
 			tint.NewHandler(
 				os.Stderr,
 				&tint.Options{TimeFormat: time.RFC3339},
-			)))
+			),
+		),
+	)
 
 	startPart1 := time.Now()
 	part1, err := day01.Part1(input)

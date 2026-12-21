@@ -17,7 +17,9 @@ func main() {
 			tint.NewHandler(
 				os.Stderr,
 				&tint.Options{TimeFormat: time.RFC3339},
-			)))
+			),
+		),
+	)
 
 	bounds := image.Rectangle{
 		Min: image.Point{0, 0},
