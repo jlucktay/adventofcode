@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/lmittmann/tint v1.2.1
-	go.jlucktay.dev/adventofcode/aocautoself v0.0.0-20261221152759-24fb14fb782f
+	go.jlucktay.dev/adventofcode/aocautoself v0.0.0-20261223205515-bee7af556326
 )
 
 require (
